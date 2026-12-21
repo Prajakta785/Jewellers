@@ -1,0 +1,308 @@
+/* src/global.css */
+
+:root {
+  /* Santkrupa Jewellers — Maroon, Cream, Gold & Navy Theme */
+  --gold-primary: #c59b38;
+  --gold-light: #faf7f2;
+  --gold-gradient: linear-gradient(135deg, #c59b38, #a67c22);
+  --gold-gradient-hover: linear-gradient(135deg, #d4af37, #b88a28);
+  --maroon-dark: #4a0e17;
+  --navy-primary: #1e3a5f;
+  --bg-color: #f5efe6;
+  --text-primary: #1e293b;
+  
+  /* Shadows & Glassmorphism */
+  --shadow-soft: 0 2px 12px rgba(74, 14, 23, 0.04);
+  --shadow-hover: 0 8px 24px rgba(74, 14, 23, 0.09);
+  --glass-bg: #ffffff;
+  --glass-border: 1px solid #e8dfd1;
+}
+
+/* Base Body Adjustments */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium Card Overrides */
+.ant-card {
+  box-shadow: var(--shadow-soft) !important;
+  border: var(--glass-border) !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px);
+  background: var(--glass-bg);
+}
+
+.ant-card:hover {
+  box-shadow: var(--shadow-hover) !important;
+  transform: translateY(-2px);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+/* Button Overrides */
+.ant-btn-primary {
+  background: var(--gold-gradient) !important;
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-btn-primary:hover {
+  background: var(--gold-gradient-hover) !important;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.ant-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Table Enhancements */
+.ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background: var(--gold-light) !important;
+  color: var(--navy-primary) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #e8dfd1 !important;
+  white-space: nowrap;
+}
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--maroon-dark) !important;
+  font-weight: 600;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--gold-primary) !important;
+}
+
+.ant-table-tbody > tr.ant-table-row:hover > td {
+  background: #fafafa !important;
+}
+
+/* Header & Sidebar Adjustments */
+.ant-layout-header {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.ant-menu-dark {
+  background: var(--maroon-dark) !important;
+}
+.ant-layout-sider-dark {
+  background: var(--maroon-dark) !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: var(--gold-gradient) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Layout Content Area */
+.ant-layout-content {
+  padding: 24px;
+}
+
+/* ── Responsive Styling ─────────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .ant-layout-content {
+    padding: 12px !important;
+    margin: 8px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ant-layout-header {
+    padding: 0 8px !important;
+  }
+  .ant-layout-header .ant-tag {
+    font-size: 11px !important;
+    padding: 0px 4px !important;
+    margin-right: 0px !important;
+  }
+}
+
+/* Touch-friendly adjustments for tablets & mobile */
+@media (max-width: 1024px) {
+  .ant-btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .ant-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ant-table {
+    width: 100%;
+  }
+}
+
+/* Global Mobile Responsiveness */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.header-rates {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Tablet & Small Laptop (<= 1024px) */
+@media (max-width: 1024px) {
+  .ant-space {
+    flex-wrap: wrap;
+  }
+  .ant-picker-range {
+    max-width: 100% !important;
+  }
+}
+
+/* Tablet & Below (<= 992px) */
+@media (max-width: 992px) {
+  .ant-layout-sider {
+    display: none !important;
+  }
+  .login-container {
+    flex-direction: column !important;
+  }
+  .left-branding {
+    display: none !important;
+  }
+  .right-login {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 100vh;
+    padding: 24px 16px !important;
+  }
+}
+
+/* Large Mobile & Small Tablet (<= 768px) */
+@media (max-width: 768px) {
+  .ant-layout-content {
+    margin: 8px !important;
+    padding: 8px !important;
+    height: calc(100vh - 56px - 16px) !important;
+    height: calc(100dvh - 56px - 16px) !important;
+  }
+  .ant-drawer-content-wrapper {
+    max-width: 100vw !important;
+  }
+  .ant-form-inline {
+    flex-wrap: wrap !important;
+    gap: 8px;
+  }
+  .ant-card-head {
+    padding: 0 12px !important;
+    min-height: 44px !important;
+  }
+  .ant-card-body {
+    padding: 12px !important;
+  }
+  .ant-table-thead > tr > th,
+  .ant-table-tbody > tr > td {
+    padding: 8px 6px !important;
+    font-size: 12px !important;
+  }
+  .ant-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .ant-modal {
+    max-width: calc(100vw - 16px) !important;
+    margin: 8px auto !important;
+  }
+  .ant-modal-body {
+    padding: 12px !important;
+  }
+  .ant-descriptions-item-label,
+  .ant-descriptions-item-content {
+    padding: 6px 8px !important;
+    font-size: 12px !important;
+  }
+  .ant-statistic-content {
+    font-size: 18px !important;
+  }
+  h1, .ant-typography h1 { font-size: 22px !important; }
+  h2, .ant-typography h2 { font-size: 18px !important; }
+  h3, .ant-typography h3 { font-size: 16px !important; }
+}
+
+@media (max-width: 992px) {
+  .ant-layout-header.mobile-maroon-header {
+    background: #4a0e17 !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;
+    flex-wrap: nowrap !important;
+  }
+  .mobile-maroon-header .ant-space {
+    flex-wrap: nowrap !important;
+  }
+  .mobile-maroon-header .ant-btn {
+    color: #fff !important;
+  }
+}
+
+/* Standard & Small Mobile (<= 576px) */
+@media (max-width: 576px) {
+  .header-rates {
+    display: none !important;
+  }
+  .header-username {
+    display: none !important;
+  }
+  .ant-page-header,
+  .ant-card-head-title {
+    font-size: 15px !important;
+  }
+  .ant-input-search,
+  .ant-select,
+  .ant-picker {
+    max-width: 100% !important;
+  }
+  .ant-card-head-wrapper {
+    flex-wrap: wrap !important;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .ant-card-extra {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+  .ant-picker-panels {
+    flex-direction: column !important;
+  }
+  .ant-table-wrapper .ant-table-content {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ant-popover {
+    max-width: calc(100vw - 16px) !important;
+    left: 8px !important;
+    right: 8px !important;
+  }
+  .ant-popover-inner-content {
+    max-width: 100% !important;
+    overflow-x: auto;
+  }
+}
+

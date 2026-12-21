@@ -1,0 +1,62 @@
+/* PrintLayout.css */
+@media print {
+  /* Hide sidebar, header, and tabs */
+  .ant-layout-sider,
+  .ant-layout-header,
+  .ant-tabs-nav,
+  .ant-card-head,
+  .ant-btn,
+  .ant-select,
+  .ant-picker {
+    display: none !important;
+  }
+
+  /* Make main content take full width */
+  .ant-layout-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Ensure cards have no shadow/borders during print */
+  .ant-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Table styling for print */
+  .ant-table-wrapper {
+    width: 100% !important;
+  }
+  
+  .ant-table-thead > tr > th {
+    background: #faf7f2 !important;
+    color: #4a0e17 !important;
+    font-weight: bold !important;
+    border-bottom: 2px solid #c59b38 !important;
+  }
+
+  .ant-table-tbody > tr > td {
+    border-bottom: 1px solid #e8dfd1 !important;
+    color: #1e293b !important;
+  }
+
+  .global-print-only {
+    display: block !important;
+  }
+
+  .global-print-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1.5px dashed #c59b38;
+    color: #4a0e17;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    page-break-inside: avoid;
+  }
+}
+
+.global-print-only {
+  display: none;
+}
