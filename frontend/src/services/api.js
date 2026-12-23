@@ -9,17 +9,6 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// Reject HTML responses (e.g. Vercel SPA rewrite returning index.html for /api/*)
-api.interceptors.response.use(
-  (res) => {
-    if (typeof res.data === 'string' && res.data.trim().startsWith('<')) {
-      return Promise.reject(new Error('API unavailable (received HTML instead of JSON)'));
-    }
-    return res;
-  },
-  (err) => Promise.reject(err)
-);
-
 // ── WARN FIX: Proactive token refresh ─────────────────────────────────────────
 // Parse JWT expiry from token payload (no library needed — base64 decode)
 function getTokenExpiry(token) {
